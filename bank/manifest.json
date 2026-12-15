@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "app_id": "JHS_LS1_English",
-  "bank_version": "1.0.0",
+  "bank_version": "1.0.1",
   "trial_size": 40,
   "foundation_count": 120,
-  "foundation_sha256": "4975321699d9240a64dad0e5d86a19a7dc33bd4bc266b52827a335ba5cf3ef4f",
+  "foundation_sha256": "20e4951e31d2dd60d7fe0e2cfeab652f55d68ccac2e62c4354c16288386a89fb",
   "foundation_sets": [
     "A",
     "B",

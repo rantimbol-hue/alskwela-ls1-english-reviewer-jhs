@@ -1,4 +1,4 @@
-/* JHS LS1 English stimuli v4.1.1. Original classroom facsimiles, never live messages.
+/* JHS LS1 English stimuli v4.1.2. Original classroom facsimiles, never live messages.
    Draw in the common 320-unit coordinate space used by SVG and the study PDF. */
 globalThis.ls1EnglishFigures = (() => {
   const figures=new Map();
