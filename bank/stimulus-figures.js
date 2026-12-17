@@ -1,4 +1,4 @@
-/* JHS LS1 English stimuli v4.1.2. Original classroom facsimiles, never live messages.
+/* JHS LS1 English stimuli v4.2.0. Original classroom facsimiles, never live messages.
    Draw in the common 320-unit coordinate space used by SVG and the study PDF. */
 globalThis.ls1EnglishFigures = (() => {
   const figures=new Map();
@@ -297,4 +297,90 @@ globalThis.ls1EnglishFigures = (() => {
   sheet(119,'Inbox  /  Sample email',['#From: Unknown sender','#Subject: Your certificate','We are writing from the training center. Before we release your certificate, reply with a photo of your government ID and your password.']);
   sheet(120,'Records office  /  Sample',['#Completion certificate','Name: A. M. S*****','#Valid identity document','Name: A. N. S*****','#Office message','Please provide evidence before we change the middle initial.'],teal);
   return figures;
+})();
+
+// Set D • Original simulated interfaces and records for offline practice.
+(function(){
+ const ink='#143653',teal='#087263',sky='#eaf4fa',white='#ffffff',mint='#d4f0e6',gold='#ffd36c',rust='#903f28'
+ const figures=globalThis.ls1EnglishFigures
+ function add(n,height,title,paint){
+  figures.set('LS1E-JHS-'+n,{width:320,height,description:descriptions[n],draw(g){
+   const B=(x,y,w,h,c=white)=>g.box(x,y,w,h,c)
+   const T=(text,x,y,z=15,b=false,c=ink)=>g.label(text,x,y,z,b,c)
+   const F=(points,fill)=>g.path(points,{fill,closed:true})
+   B(0,0,320,height,sky);B(0,0,320,34,ink);T(title,12,23,16,true,white)
+   paint(B,T,F)
+  }})
+ }
+ const descriptions={
+  "138": "Pickup desk log. Average wait in minutes before and after the change. Reserved pickups went from 15 to 6 minutes. Walk-ins went from 12 to 18 minutes.",
+  "143": "Campaign flyer. “90% back the route change!” Survey notes unavailable to flyer readers. Ten riders who signed a petition for the change were asked. Nine said yes.",
+  "144": "Repair café notice. Saturday, 9 am to noon, Hall 2. Bring one torn garment and sign in at the door. Volunteers will demonstrate simple repairs.",
+  "146": "Recorded book loans by day. Monday 24, Tuesday 36, Wednesday 28 and Thursday 32.",
+  "147": "Workshop results graphic. Eighteen book symbols, one per learner, appear under “18 learners read faster!”",
+  "152": "Survey of 25 library visitors. Fifteen chose longer hours and ten chose weekend activities. The draft graphic reads “Our town wants longer hours!” above two bars showing 15 and 10 without category labels.",
+  "154": "Delivery slip. Order N-64. Delivered on 14 May. Notebooks ordered 12. Received 9."
+}
+
+ add(138,177,'Pickup desk • Average wait in minutes',(B,T)=>{
+ const x=[9,145,230,311]
+ ;[['Pickup type','Before','After'],['Reserved','15','6'],['Walk-in','12','18']].forEach((r,i)=>r.forEach((t,j)=>{
+ B(x[j],46+i*40,x[j+1]-x[j]-2,38,i?white:teal)
+ T(t,x[j]+10,71+i*40,15,!i,i?ink:white)
+ }))
+ })
+ add(143,216,'Route change • Campaign flyer',(B,T)=>{
+ B(10,44,300,69,gold);T('90%',24,91,37,true)
+ T('back the',121,72,19,true);T('route change!',121,96,19,true)
+ B(10,123,300,84);T('Survey notes left off the flyer',18,144,15,true,teal)
+ T('All 10 riders surveyed had signed a',18,164,15)
+ T('petition for the change. Nine of them',18,183,15)
+ T('said yes in the survey.',18,202,15)
+ })
+ add(144,209,'Community noticeboard',(B,T,F)=>{
+ B(10,44,300,155);B(10,44,6,155,gold)
+ T('REPAIR CAFÉ',26,74,22,true,teal)
+ B(224,55,68,24,ink);B(228,59,60,16,mint)
+ for(let j=0;j<6;j++)B(231+10*j,66,6,2,ink)
+ T('Saturday  /  9 am to noon  /  Hall 2',26,103,15,true)
+ T('Bring one torn garment.',26,130,16)
+ T('Sign in at the door.',26,151,16)
+ T('Volunteers will show you simple repairs.',26,182,14)
+ })
+ add(146,235,'Books borrowed • Daily totals',(B,T)=>{
+ B(9,44,302,181)
+ for(let i=0;i<=4;i++){B(39,192-i*32,256,1,'#a8bdc8');T(String(i*10),16,197-i*32,13)}
+ ;[24,36,28,32].forEach((v,j)=>{
+ let x=50+j*64,h=v*3.2
+ B(x,192-h,36,h,teal);T(String(v),x+9,185-h,15,true)
+ T(['Mon','Tue','Wed','Thu'][j],x+2,214,14,true)
+ })
+ B(39,192,256,2,ink)
+ })
+ add(147,208,'Workshop results',(B,T)=>{
+ B(10,45,300,151);T('18 learners read faster!',29,75,22,true)
+ for(let i=0;i<18;i++){
+ const x=28+i%9*30,y=91+Math.floor(i/9)*31
+ B(x,y,19,24,teal);B(x+3,y+3,15,17);B(x+5,y+4,13,15,mint)
+ B(x+7,y+7,9,2,teal)
+ }
+ T('Each book represents one learner.',28,176,15)
+ })
+ add(152,254,'Library survey • Notes and draft',(B,T)=>{
+ B(10,43,300,78)
+ T('Survey notes  /  25 library visitors',18,63,15,true)
+ T('Longer hours',18,86);T('15',271,86,15,true)
+ T('More weekend activities',18,109);T('10',271,109,15,true)
+ B(10,130,300,114,mint)
+ T('Draft: Our town wants longer hours!',17,153,16,true)
+ B(38,169,210,23,teal);T('15',256,187,15,true)
+ B(38,204,140,23,teal);T('10',186,222,15,true)
+ })
+ add(154,190,'Delivery slip • Order N-64',(B,T)=>{
+ B(10,43,300,136);T('Delivery date',20,67);T('14 May',224,67,15,true)
+ B(18,80,282,29,teal)
+ ;['Item','Ordered','Received'].forEach((v,i)=>T(v,[25,124,214][i],100,14,true,white))
+ T('Notebooks',25,135);T('12',144,135);T('9',236,135)
+ B(18,149,282,1,ink);T('Checked at delivery',23,170,13)
+ })
 })();
